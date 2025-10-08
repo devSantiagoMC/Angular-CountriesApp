@@ -1,0 +1,9 @@
+<country-search-input (value)="query.set($event)" placeHolder="Buscar por capital"/>
+
+@if ( countryResource.error() ) {
+  <h3>{{ countryResource.error() }}</h3>
+}
+@if( countryResource.hasValue() ) {
+  <country-list [countries]="countryResource.value()!"/>
+}
+
