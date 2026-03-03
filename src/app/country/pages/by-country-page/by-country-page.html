@@ -1,3 +1,10 @@
-<country-search-input (value)="onSearch($event)" placeHolder="Buscar por país"/>
+<country-search-input
+  (value)="query.set($event)"
+  placeHolder="Buscar por país"
+  [initialValue]="query()" />
 
-<country-list [countries]="[]"/>
+<country-list
+  [errorMessage]="countryResource.error()"
+  [countries]="countryResource.hasValue()? countryResource.value() : []"
+  [isEmpty]="countryResource.hasValue()? countryResource.value().length === 0 : true"
+  [isLoading]="countryResource.isLoading()" />

@@ -1,0 +1,10 @@
+<section class="row mt-2">
+  <div class="flex-col">
+    @for (region of regions; track $index) {
+      <button
+        class="btn btn-outline btn-primary mr-2 w-[100px]"
+        (click)="onSelect(region)"
+        [class.btn-active]="selectedRegion() === region">{{ region }}</button>
+    }
+  </div>
+</section>

@@ -1,9 +1,15 @@
-<country-search-input (value)="query.set($event)" placeHolder="Buscar por capital"/>
+<country-search-input
+  (value)="query.set($event)"
+  placeHolder="Buscar por capital"
+  [debounceTime]="800"
+  [initialValue]="query()"/>
 
-@if ( countryResource.error() ) {
-  <h3>{{ countryResource.error() }}</h3>
-}
-@if( countryResource.hasValue() ) {
-  <country-list [countries]="countryResource.value()!"/>
-}
+<country-list
+  [errorMessage]="countryResource.error()"
+  [countries]="countryResource.hasValue()? countryResource.value() : []"
+  [isEmpty]="countryResource.hasValue()? countryResource.value().length === 0 : true"
+  [isLoading]="countryResource.isLoading()" />
 
+<!-- @if ( countryResource.error() ) {
+ <h3>{{ countryResource.error() }}</h3>
+} -->

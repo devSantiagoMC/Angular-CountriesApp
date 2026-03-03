@@ -7,4 +7,14 @@ export interface Country{
   flagSvg: string;
   name: string;
   population: number;
+  region: string;
+  subRegion: string;
 }
+
+export type Region =
+  | 'Africa'
+  | 'Americas'
+  | 'Asia'
+  | 'Europe'
+  | 'Oceania'
+  | 'Antarctic';

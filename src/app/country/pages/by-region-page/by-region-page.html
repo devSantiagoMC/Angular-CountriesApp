@@ -1,1 +1,10 @@
-<country-list [countries]="[]"/>
+<h1 class="text-2xl">Por región</h1>
+<h3 class="text-lg">Seleccione una región:</h3>
+
+<by-region-buttons (value)="selectedRegion.set($event)" [initialValue]="selectedRegion()"/>
+
+<country-list
+  [errorMessage]="countryResource.error()"
+  [countries]="countryResource.hasValue()? countryResource.value() : []"
+  [isEmpty]="countryResource.hasValue()? countryResource.value().length === 0 : true"
+  [isLoading]="countryResource.isLoading()" />
